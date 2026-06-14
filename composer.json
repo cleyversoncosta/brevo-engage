@@ -1,0 +1,52 @@
+{
+    "name": "cleyverson/engage",
+    "description": "Provider-agnostic customer engagement and marketing automation for Laravel.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Cleyverson",
+            "email": "cleyverson@example.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^10.0|^11.0|^12.0",
+        "illuminate/database": "^10.0|^11.0|^12.0",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "sarfrazrizwan/laravel-brevo": "^1.0"
+    },
+    "require-dev": {
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^8.0|^9.0|^10.0",
+        "phpunit/phpunit": "^10.5|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cleyverson\\Engage\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Cleyverson\\Engage\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Cleyverson\\Engage\\EngageServiceProvider"
+            ],
+            "aliases": {
+                "Engage": "Cleyverson\\Engage\\Facades\\Engage"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
