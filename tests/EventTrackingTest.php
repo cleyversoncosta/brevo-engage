@@ -55,22 +55,29 @@ class EventTrackingTest extends TestCase
         Bus::assertNotDispatched(SyncContactJob::class);
     }
 
-    public function test_track_adds_project_metadata_without_custom_properties(): void
+    public function test_track_does_not_add_environment_metadata_by_default(): void
     {
         Bus::fake();
-        config()->set('engage.project', 'walletup');
+
+        $event = Engage::track('login');
+
+        self::assertArrayNotHasKey('environment', $event->properties);
+    }
+
+    public function test_track_adds_environment_metadata_without_custom_properties(): void
+    {
+        Bus::fake();
         config()->set('engage.environment', 'production');
 
         $event = Engage::track('login');
 
-        self::assertSame('walletup', $event->properties['project']);
+        self::assertArrayNotHasKey('project', $event->properties);
         self::assertSame('production', $event->properties['environment']);
     }
 
-    public function test_track_merges_project_metadata_with_custom_properties(): void
+    public function test_track_merges_environment_metadata_with_custom_properties(): void
     {
         Bus::fake();
-        config()->set('engage.project', 'walletup');
         config()->set('engage.environment', 'production');
 
         $event = Engage::track('expense_created', new FakeUser(), [
@@ -78,14 +85,13 @@ class EventTrackingTest extends TestCase
         ]);
 
         self::assertSame(25.99, $event->properties['amount']);
-        self::assertSame('walletup', $event->properties['project']);
+        self::assertArrayNotHasKey('project', $event->properties);
         self::assertSame('production', $event->properties['environment']);
     }
 
-    public function test_automatic_metadata_overrides_manual_project_properties(): void
+    public function test_automatic_metadata_does_not_override_manual_project_properties(): void
     {
         Bus::fake();
-        config()->set('engage.project', 'walletup');
         config()->set('engage.environment', 'production');
 
         $event = Engage::track('login', new FakeUser(), [
@@ -93,25 +99,23 @@ class EventTrackingTest extends TestCase
             'environment' => 'local',
         ]);
 
-        self::assertSame('walletup', $event->properties['project']);
+        self::assertSame('manual-value', $event->properties['project']);
         self::assertSame('production', $event->properties['environment']);
     }
 
-    public function test_multiple_projects_use_their_configured_metadata(): void
+    public function test_multiple_events_use_their_configured_environment_metadata(): void
     {
         Bus::fake();
 
-        config()->set('engage.project', 'walletup');
         config()->set('engage.environment', 'production');
         $walletEvent = Engage::track('login');
 
-        config()->set('engage.project', 'coursehive');
         config()->set('engage.environment', 'staging');
         $courseHiveEvent = Engage::track('login');
 
-        self::assertSame('walletup', $walletEvent->properties['project']);
+        self::assertArrayNotHasKey('project', $walletEvent->properties);
         self::assertSame('production', $walletEvent->properties['environment']);
-        self::assertSame('coursehive', $courseHiveEvent->properties['project']);
+        self::assertArrayNotHasKey('project', $courseHiveEvent->properties);
         self::assertSame('staging', $courseHiveEvent->properties['environment']);
     }
 
@@ -140,7 +144,6 @@ class EventTrackingTest extends TestCase
 
     public function test_track_event_job_enriches_existing_event_properties_before_provider_delivery(): void
     {
-        config()->set('engage.project', 'walletup');
         config()->set('engage.environment', 'production');
 
         $event = EngagementEvent::query()->create([
@@ -155,7 +158,7 @@ class EventTrackingTest extends TestCase
             ->once()
             ->with(Mockery::on(
                 fn (EngagementEvent $tracked): bool => ($tracked->properties['source'] ?? null) === 'legacy'
-                    && ($tracked->properties['project'] ?? null) === 'walletup'
+                    && ! array_key_exists('project', $tracked->properties)
                     && ($tracked->properties['environment'] ?? null) === 'production'
             ))
             ->andReturn('evt_123');
@@ -164,14 +167,13 @@ class EventTrackingTest extends TestCase
 
         $event->refresh();
 
-        self::assertSame('walletup', $event->properties['project']);
+        self::assertArrayNotHasKey('project', $event->properties);
         self::assertSame('production', $event->properties['environment']);
     }
 
     public function test_brevo_event_provider_posts_to_events_api_when_sdk_method_is_missing(): void
     {
         config()->set('brevo.api_key', 'test-api-key');
-        config()->set('engage.project', 'walletup');
         config()->set('engage.environment', 'production');
         app()->instance('brevo', new \stdClass());
 
@@ -195,7 +197,7 @@ class EventTrackingTest extends TestCase
                     && ($options['json']['identifiers']['email_id'] ?? null) === 'jane@example.com'
                     && ! isset($options['json']['identifiers']['ext_id'])
                     && ($options['json']['event_properties']['course_id'] ?? null) === 123
-                    && array_key_exists('project', $options['json']['event_properties'])
+                    && ! array_key_exists('project', $options['json']['event_properties'])
                     && array_key_exists('environment', $options['json']['event_properties'])
                     && ! isset($options['json']['event_properties']['email'])
             ))

@@ -21,7 +21,6 @@ class EventMetadataEnricher
     public function metadata(): array
     {
         return array_filter([
-            'project' => config('engage.project'),
             'environment' => config('engage.environment'),
         ], static fn (mixed $value): bool => $value !== null && $value !== '');
     }

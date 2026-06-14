@@ -6,9 +6,7 @@ return [
 
     'provider' => env('ENGAGE_PROVIDER', 'brevo'),
 
-    'project' => env('ENGAGE_PROJECT'),
-
-    'environment' => env('APP_ENV'),
+    'environment' => env('ENGAGE_ENVIRONMENT'),
 
     'queue' => true,
 
