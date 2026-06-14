@@ -7,7 +7,7 @@ Applications call `Cleyverson\Engage\Facades\Engage`; provider adapters own all 
 ## Installation
 
 ```bash
-composer require cleyverson/engage
+composer require cleyverson/brevo-engage
 composer require sarfrazrizwan/laravel-brevo
 php artisan vendor:publish --tag=engage-config
 php artisan vendor:publish --tag=engage-migrations

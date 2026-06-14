@@ -1,6 +1,6 @@
 <?php return array(
     'root' => array(
-        'name' => 'cleyverson/engage',
+        'name' => 'cleyverson/brevo-engage',
         'pretty_version' => '1.0.0+no-version-set',
         'version' => '1.0.0.0',
         'reference' => NULL,
@@ -28,7 +28,7 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
-        'cleyverson/engage' => array(
+        'cleyverson/brevo-engage' => array(
             'pretty_version' => '1.0.0+no-version-set',
             'version' => '1.0.0.0',
             'reference' => NULL,
