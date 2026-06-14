@@ -1,5 +1,5 @@
 {
-    "name": "cleyverson/engage",
+    "name": "cleyverson/brevo-engage",
     "description": "Provider-agnostic customer engagement and marketing automation for Laravel.",
     "type": "library",
     "license": "MIT",
