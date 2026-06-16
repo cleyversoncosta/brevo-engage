@@ -22,4 +22,10 @@ return [
 
     ],
 
+    'mautic' => [
+        'base_url' => env('MAUTIC_BASE_URL'),
+        'username' => env('MAUTIC_USERNAME'),
+        'password' => env('MAUTIC_PASSWORD'),
+    ],
+
 ];

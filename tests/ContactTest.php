@@ -54,4 +54,25 @@ class ContactTest extends TestCase
         Bus::assertDispatched(SyncContactJob::class, fn (SyncContactJob $job): bool => $job->action === 'remove_from_list'
             && $job->list === 'premium-users');
     }
+
+    public function test_tag_and_segment_operations_are_queued(): void
+    {
+        Bus::fake();
+
+        $user = new FakeUser();
+
+        Engage::addTag('premium', $user);
+        Engage::removeTag('premium', $user);
+        Engage::addToSegment('WalletUP', $user);
+        Engage::removeFromSegment('WalletUP', $user);
+
+        Bus::assertDispatched(SyncContactJob::class, fn (SyncContactJob $job): bool => $job->action === 'add_tag'
+            && $job->list === 'premium');
+        Bus::assertDispatched(SyncContactJob::class, fn (SyncContactJob $job): bool => $job->action === 'remove_tag'
+            && $job->list === 'premium');
+        Bus::assertDispatched(SyncContactJob::class, fn (SyncContactJob $job): bool => $job->action === 'add_to_segment'
+            && $job->list === 'WalletUP');
+        Bus::assertDispatched(SyncContactJob::class, fn (SyncContactJob $job): bool => $job->action === 'remove_from_segment'
+            && $job->list === 'WalletUP');
+    }
 }

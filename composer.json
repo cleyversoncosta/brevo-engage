@@ -14,6 +14,7 @@
         "illuminate/contracts": "^10.0|^11.0|^12.0",
         "illuminate/database": "^10.0|^11.0|^12.0",
         "illuminate/support": "^10.0|^11.0|^12.0",
+        "mautic/api-library": "^4.0",
         "sarfrazrizwan/laravel-brevo": "^1.0"
     },
     "require-dev": {

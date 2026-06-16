@@ -14,5 +14,5 @@ interface EventProvider
     /**
      * Track the persisted event and return a provider event identifier when available.
      */
-    public function track(EngagementEvent $event): ?string;
+    public function record(EngagementEvent $event): ?string;
 }

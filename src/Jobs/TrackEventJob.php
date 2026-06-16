@@ -37,7 +37,7 @@ class TrackEventJob implements ShouldQueue
         }
 
         try {
-            $providerEventId = $provider->track($event);
+            $providerEventId = $provider->record($event);
 
             $event->forceFill([
                 'provider_event_id' => $providerEventId,

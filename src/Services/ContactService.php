@@ -50,6 +50,26 @@ class ContactService
         $this->dispatch(new SyncContactJob('remove_from_list', $user, list: $list));
     }
 
+    public function addTag(string $tag, object $user): void
+    {
+        $this->dispatch(new SyncContactJob('add_tag', $user, list: $tag));
+    }
+
+    public function removeTag(string $tag, object $user): void
+    {
+        $this->dispatch(new SyncContactJob('remove_tag', $user, list: $tag));
+    }
+
+    public function addToSegment(string $segment, object $user): void
+    {
+        $this->dispatch(new SyncContactJob('add_to_segment', $user, list: $segment));
+    }
+
+    public function removeFromSegment(string $segment, object $user): void
+    {
+        $this->dispatch(new SyncContactJob('remove_from_segment', $user, list: $segment));
+    }
+
     private function dispatch(object $job): void
     {
         config('engage.queue', true)

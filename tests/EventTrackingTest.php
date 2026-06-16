@@ -128,7 +128,7 @@ class EventTrackingTest extends TestCase
         ]);
 
         $provider = Mockery::mock(EventProvider::class);
-        $provider->shouldReceive('track')
+        $provider->shouldReceive('record')
             ->once()
             ->with(Mockery::type(EngagementEvent::class))
             ->andReturn('evt_123');
@@ -154,7 +154,7 @@ class EventTrackingTest extends TestCase
         ]);
 
         $provider = Mockery::mock(EventProvider::class);
-        $provider->shouldReceive('track')
+        $provider->shouldReceive('record')
             ->once()
             ->with(Mockery::on(
                 fn (EngagementEvent $tracked): bool => ($tracked->properties['source'] ?? null) === 'legacy'
@@ -208,7 +208,7 @@ class EventTrackingTest extends TestCase
 
         $provider = new BrevoEventProvider(new BrevoContactGateway(new UserResolver()), $http);
 
-        self::assertNull($provider->track($event));
+        self::assertNull($provider->record($event));
         self::assertSame(0, $contactsApi->createCount);
     }
 
@@ -238,7 +238,7 @@ class EventTrackingTest extends TestCase
 
         $provider = new BrevoEventProvider(new BrevoContactGateway(new UserResolver()), $http);
 
-        $provider->track($event);
+        $provider->record($event);
 
         self::assertSame(1, $contactsApi->createCount);
         self::assertTrue($contactsApi->hasContact('jane@example.com'));
@@ -276,7 +276,7 @@ class EventTrackingTest extends TestCase
         $provider = new BrevoEventProvider(new BrevoContactGateway(new UserResolver()), $http);
 
         foreach ($events as $event) {
-            $provider->track($event);
+            $provider->record($event);
         }
 
         self::assertSame(1, $contactsApi->createCount);

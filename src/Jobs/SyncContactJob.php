@@ -37,6 +37,10 @@ class SyncContactJob implements ShouldQueue
             'delete' => $provider->deleteUser($this->user),
             'add_to_list' => $provider->addToList((string) $this->list, $this->user),
             'remove_from_list' => $provider->removeFromList((string) $this->list, $this->user),
+            'add_tag' => $provider->addTag((string) $this->list, $this->user),
+            'remove_tag' => $provider->removeTag((string) $this->list, $this->user),
+            'add_to_segment' => $provider->addToSegment((string) $this->list, $this->user),
+            'remove_from_segment' => $provider->removeFromSegment((string) $this->list, $this->user),
             default => throw new \InvalidArgumentException("Unsupported contact action [{$this->action}]."),
         };
     }

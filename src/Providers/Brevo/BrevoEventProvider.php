@@ -23,7 +23,7 @@ class BrevoEventProvider extends AbstractBrevoProvider implements EventProvider
     ) {
     }
 
-    public function track(EngagementEvent $event): ?string
+    public function record(EngagementEvent $event): ?string
     {
         $email = $this->contacts->emailForEvent($event);
 

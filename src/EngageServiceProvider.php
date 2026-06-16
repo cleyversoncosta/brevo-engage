@@ -6,10 +6,12 @@ namespace Cleyverson\Engage;
 
 use Cleyverson\Engage\Contracts\ContactProvider;
 use Cleyverson\Engage\Contracts\EmailProvider;
+use Cleyverson\Engage\Contracts\EngagementProvider;
 use Cleyverson\Engage\Contracts\EventProvider;
 use Cleyverson\Engage\Providers\Brevo\BrevoContactProvider;
 use Cleyverson\Engage\Providers\Brevo\BrevoEmailProvider;
 use Cleyverson\Engage\Providers\Brevo\BrevoEventProvider;
+use Cleyverson\Engage\Providers\Mautic\MauticProvider;
 use Cleyverson\Engage\Services\ContactService;
 use Cleyverson\Engage\Services\EmailService;
 use Cleyverson\Engage\Services\EventService;
@@ -24,11 +26,19 @@ class EngageServiceProvider extends ServiceProvider
 
         $this->app->singleton(ContactProvider::class, fn () => match ($this->provider()) {
             'brevo' => $this->app->make(BrevoContactProvider::class),
+            'mautic' => $this->app->make(MauticProvider::class),
             default => throw new InvalidArgumentException("Unsupported Engage provider [{$this->provider()}]."),
         });
 
         $this->app->singleton(EventProvider::class, fn () => match ($this->provider()) {
             'brevo' => $this->app->make(BrevoEventProvider::class),
+            'mautic' => $this->app->make(MauticProvider::class),
+            default => throw new InvalidArgumentException("Unsupported Engage provider [{$this->provider()}]."),
+        });
+
+        $this->app->singleton(EngagementProvider::class, fn () => match ($this->provider()) {
+            'brevo' => $this->app->make(BrevoContactProvider::class),
+            'mautic' => $this->app->make(MauticProvider::class),
             default => throw new InvalidArgumentException("Unsupported Engage provider [{$this->provider()}]."),
         });
 

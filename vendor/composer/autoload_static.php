@@ -133,6 +133,7 @@ class ComposerStaticInite18739d1cd1a3ecfee0e6b2547a5cfce
         array (
             'Monolog\\' => 8,
             'Mockery\\' => 8,
+            'Mautic\\' => 7,
         ),
         'L' => 
         array (
@@ -151,6 +152,10 @@ class ComposerStaticInite18739d1cd1a3ecfee0e6b2547a5cfce
         array (
             'Illuminate\\Support\\' => 19,
             'Illuminate\\' => 11,
+        ),
+        'H' => 
+        array (
+            'Http\\Discovery\\' => 15,
         ),
         'G' => 
         array (
@@ -360,8 +365,8 @@ class ComposerStaticInite18739d1cd1a3ecfee0e6b2547a5cfce
         ),
         'Psr\\Http\\Message\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-message/src',
-            1 => __DIR__ . '/..' . '/psr/http-factory/src',
+            0 => __DIR__ . '/..' . '/psr/http-factory/src',
+            1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
         'Psr\\Http\\Client\\' => 
         array (
@@ -413,8 +418,8 @@ class ComposerStaticInite18739d1cd1a3ecfee0e6b2547a5cfce
         ),
         'Nette\\' => 
         array (
-            0 => __DIR__ . '/..' . '/nette/utils/src',
-            1 => __DIR__ . '/..' . '/nette/schema/src',
+            0 => __DIR__ . '/..' . '/nette/schema/src',
+            1 => __DIR__ . '/..' . '/nette/utils/src',
         ),
         'Monolog\\' => 
         array (
@@ -424,10 +429,14 @@ class ComposerStaticInite18739d1cd1a3ecfee0e6b2547a5cfce
         array (
             0 => __DIR__ . '/..' . '/mockery/mockery/library/Mockery',
         ),
+        'Mautic\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/mautic/api-library/lib',
+        ),
         'League\\Uri\\' => 
         array (
-            0 => __DIR__ . '/..' . '/league/uri-interfaces',
-            1 => __DIR__ . '/..' . '/league/uri',
+            0 => __DIR__ . '/..' . '/league/uri',
+            1 => __DIR__ . '/..' . '/league/uri-interfaces',
         ),
         'League\\MimeTypeDetection\\' => 
         array (
@@ -475,6 +484,10 @@ class ComposerStaticInite18739d1cd1a3ecfee0e6b2547a5cfce
         'Illuminate\\' => 
         array (
             0 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate',
+        ),
+        'Http\\Discovery\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/php-http/discovery/src',
         ),
         'GuzzleHttp\\UriTemplate\\' => 
         array (

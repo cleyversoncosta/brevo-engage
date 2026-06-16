@@ -18,17 +18,17 @@ class BrevoContactProvider extends AbstractBrevoProvider implements ContactProvi
     /**
      * @param array<string, mixed> $attributes
      */
-    public function identify(object $user, array $attributes = []): void
+    public function identify($user, array $attributes = []): void
     {
         $this->contacts->identify($user, $attributes);
     }
 
-    public function syncUser(object $user): void
+    public function syncUser($user): void
     {
         $this->identify($user);
     }
 
-    public function deleteUser(object $user): void
+    public function deleteUser($user): void
     {
         $email = $this->contacts->emailForUser($user);
         $api = $this->contactsApi($this->brevo());
@@ -46,20 +46,47 @@ class BrevoContactProvider extends AbstractBrevoProvider implements ContactProvi
         throw new RuntimeException('Unable to delete the contact because the Brevo contact API method was not found.');
     }
 
-    public function addToList(string $list, object $user): void
+    public function addToList(string $list, $user): void
     {
         $this->updateList($list, $user, ['addContactToList', 'addToList']);
     }
 
-    public function removeFromList(string $list, object $user): void
+    public function removeFromList(string $list, $user): void
     {
         $this->updateList($list, $user, ['removeContactFromList', 'removeFromList']);
     }
 
     /**
+     * @param array<string, mixed> $properties
+     */
+    public function track(string $event, $user, array $properties = []): void
+    {
+    }
+
+    public function addTag(string $tag, $user): void
+    {
+        throw new RuntimeException('Brevo tag operations are not supported by this provider.');
+    }
+
+    public function removeTag(string $tag, $user): void
+    {
+        throw new RuntimeException('Brevo tag operations are not supported by this provider.');
+    }
+
+    public function addToSegment(string $segment, $user): void
+    {
+        $this->addToList($segment, $user);
+    }
+
+    public function removeFromSegment(string $segment, $user): void
+    {
+        $this->removeFromList($segment, $user);
+    }
+
+    /**
      * @param array<int, string> $methods
      */
-    private function updateList(string $list, object $user, array $methods): void
+    private function updateList(string $list, $user, array $methods): void
     {
         $listId = config("engage.lists.{$list}", $list);
         $email = $this->contacts->emailForUser($user);

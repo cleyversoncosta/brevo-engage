@@ -48,6 +48,26 @@ class EngageManager
         $this->contacts->removeFromList($list, $user);
     }
 
+    public function addTag(string $tag, object $user): void
+    {
+        $this->contacts->addTag($tag, $user);
+    }
+
+    public function removeTag(string $tag, object $user): void
+    {
+        $this->contacts->removeTag($tag, $user);
+    }
+
+    public function addToSegment(string $segment, object $user): void
+    {
+        $this->contacts->addToSegment($segment, $user);
+    }
+
+    public function removeFromSegment(string $segment, object $user): void
+    {
+        $this->contacts->removeFromSegment($segment, $user);
+    }
+
     /**
      * @param array<string, mixed> $properties
      */
